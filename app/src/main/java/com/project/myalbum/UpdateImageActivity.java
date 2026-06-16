@@ -22,6 +22,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.appbar.MaterialToolbar;
+
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
@@ -30,7 +32,7 @@ public class UpdateImageActivity extends AppCompatActivity {
     private EditText editTextUpdateTitle;
     private EditText editTextUpdateDescription;
     private Button buttonUpdateImage;
-    private Toolbar toolbarUpdateImage;
+    private MaterialToolbar toolbarUpdateImage;
 
     private String title, description;
     private byte[] image;
@@ -42,7 +44,13 @@ public class UpdateImageActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_update_image);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.mainUpdateImage), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         imageViewUpdateImage = findViewById(R.id.imageViewUpdateImage);
         editTextUpdateTitle = findViewById(R.id.editTextUpdateTitle);

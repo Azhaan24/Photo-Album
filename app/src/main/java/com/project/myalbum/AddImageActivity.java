@@ -52,7 +52,13 @@ public class AddImageActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add_image);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.mainAddImage), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         imageViewAddImage = findViewById(R.id.imageViewAddImage);
         editTextAddTitle = findViewById(R.id.editTextAddTitle);
